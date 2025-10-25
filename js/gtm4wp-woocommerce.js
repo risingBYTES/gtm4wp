@@ -346,7 +346,11 @@ function gtm4wp_woocommerce_process_pages() {
 				qty_element = mini_cart_item_el && mini_cart_item_el.querySelectorAll( '.quantity' );
 				if ( qty_element && ( qty_element.length > 0 ) ) {
 					qty = parseInt( qty_element[0].textContent );
-
+					// allow input elements in the mini_cart_item to be used as quantity input
+					if ( Number.isNaN( qty ) ) {
+						qty_element = mini_cart_item_el.querySelectorAll( 'input.qty' );
+						qty = parseInt( qty_element[0].value );
+					}
 					if ( Number.isNaN( qty ) ) {
 						qty = 0;
 					}
